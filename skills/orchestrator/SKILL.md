@@ -21,8 +21,8 @@ Everything this orchestrator routes to is in this repo. Four original skills, MI
 | S1 | Reference | Public galleries + your own extraction run | Pull palette, type, and layout signals off real sites before building anything |
 | S2 | Generate | `/evidence-led-frontend` | Build with the constraints from S0 and S1 already in hand, ledger before code |
 | S2M | Generate · Motion | The motion method below | When the deliverable moves. Name the job of each motion, write the hook, build so the render reproduces |
-| S3 | Audit | `/evidence-led-frontend` (audit pass) | For an existing build, diagnose against the gates before you touch anything |
-| S4 | Verify | The checkpoint gates + the render check + `/design-intelligence-jury` | Post-flight. A build is not done because it renders. Score with the jury system to surface blindspots before hand-off |
+| S3 | Audit | `/evidence-led-frontend` (audit pass) + `/design-intelligence-audit-snapshot` | For an existing build, diagnose against the gates before you touch anything |
+| S4 | Verify | Checkpoint gates + render check + `/design-intelligence-audit-snapshot` + `/design-intelligence-jury` | Post-flight. A build is not done because it renders. Score with the jury system to surface blindspots before hand-off |
 | S5 | Deliver | The delivery method below | Ship the output in the right format and hand it over so the next edit starts warm |
 
 ---
@@ -97,8 +97,18 @@ It emits a decision ledger BEFORE the code. If a run produces markup without a l
 
 Declare the read first: *"Reading this as a [page kind] for [audience], where the visitor's single next action is [action], and the thing that must land in the first viewport is [claim]."* If you cannot name the action, stop and ask.
 
-### Structure before surface
-Before type and colour, settle the structure in grayscale. Lay out the first viewport with no colour and no final type: the hierarchy, the one thing the eye should land on, the primary action, and the empty, loading, and error states. If it does not read in grayscale, it will not read in colour. Colour and type sharpen a structure that already works, they cannot rescue one that does not. Fix the layout here, where changes are cheap, before you spend a decision on a typeface.
+**Written assumptions.** When the audience, the goal, or the job of the page is not given to you directly, write each missing fact down as an explicit assumption in the ledger header before continuing, not just folded silently into the read sentence above. "Assuming this is a B2B audience because no consumer language appears in the brief" is a visible, checkable line. A gap discovered at jury time, after the build exists, costs far more than the same gap named here.
+
+**Name the signature moment.** Before building, name the one moment that will make this design memorable: a specific scroll beat, a transition, an interaction detail, a visual device unique to this build. One sentence, stated alongside the read. A build with no named signature moment tends to arrive at the generic defaults, because nothing was aimed at being memorable in the first place. The moment does not have to be loud, a restrained detail done precisely is as valid as a dramatic one, but it has to be named on purpose rather than discovered by accident in whatever ships.
+
+### Structure before surface, static before motion
+Three passes, in order, each one verified before the next starts:
+
+1. **Grayscale structure.** Lay out the first viewport with no colour and no final type: the hierarchy, the one thing the eye should land on, the primary action, and the empty, loading, and error states. If it does not read in grayscale, it will not read in colour. Fix the layout here, where changes are cheap, before you spend a decision on a typeface.
+2. **Full static build, motion off.** Build the complete functional page in real type and colour, with every interaction and state working, but no animation. Verify this stands on its own: every link goes somewhere real, every form validates, nothing depends on a transition to make sense. A page that only makes sense mid-animation has a structure problem the motion is hiding, not solving.
+3. **Motion layered on top**, per S2M below. Motion inherits the palette, type, and accent discipline already proven in pass two. It does not get to introduce a new visual language of its own, and it does not get added before pass two is verified working.
+
+Colour, type, and motion sharpen a structure that already works, they cannot rescue one that does not.
 
 The reflex to watch is the left-right split, text one side and an image the other. The model reaches for it before a word of copy is written, which is exactly why it reads as templated. Choose the first-viewport skeleton on purpose, where the eye enters, what carries the weight, where the one action sits, before you write the copy that fills it.
 
@@ -144,9 +154,11 @@ For a landing, brand, or launch page built to persuade, the scroll is the motion
 
 ---
 
-## S3 Audit: `/evidence-led-frontend` (audit pass)
+## S3 Audit: `/evidence-led-frontend` (audit pass) + `/design-intelligence-audit-snapshot`
 
-For any existing site. Run before generating. The same skill handles this: point it at existing markup and it diagnoses against the checkpoint gates before it proposes a change. Generating first is how a redesign quietly becomes a rewrite.
+For any existing site. Run before generating. `/evidence-led-frontend` handles the manual checkpoint gates: point it at existing markup and it diagnoses against them before it proposes a change. Generating first is how a redesign quietly becomes a rewrite.
+
+Pair it with `/design-intelligence-audit-snapshot` for the checks a manual read misses: placeholder copy, missing SEO metadata, measured page weight and performance, and a documented multi-viewport screenshot sweep. These are deterministic, run them, don't reason about them.
 
 Covers:
 - Typography (font swap priority, tracking, scale)
@@ -161,7 +173,7 @@ Covers:
 
 ## S4 Verify
 
-A build is not done because it renders. Run three independent checks in order:
+A build is not done because it renders. Run four independent checks in order:
 
 ### 1. Checkpoint Gates
 
@@ -180,11 +192,17 @@ Fix what fails. Report what you could not fix and why. A gate you skipped is a g
 
 (See below)
 
-### 3. Jury Score
+### 3. Audit & Snapshot Gate
 
-Once gates pass and renders are verified, score the design with `/design-intelligence-jury`. The jury system gives you an independent professional rubric covering design, usability, creativity, technical quality, and experience. Scores 7+ are production-ready; 8+ are competitive; 9+ are award-caliber.
+Run `/design-intelligence-audit-snapshot`: placeholder-copy detection, SEO metadata check, measured performance (LCP/CLS where Lighthouse is available), and the multi-viewport screenshot sweep. These are deterministic and automatable, run them rather than eyeballing them. A hard fail here blocks jury scoring, fix it first.
 
-The jury catches blindspots the gates miss: generic tells in the visual system, interaction patterns that feel default, technical foundations that are fragile. Where gates and jury score both flag the same issue (the convergence rule), that is the real signal to act on.
+### 4. Jury Score
+
+Once gates pass, renders are verified, and the audit/snapshot gate is clean, score the design with `/design-intelligence-jury`. The jury system gives you an independent professional rubric across six dimensions: design, usability, creativity, technical quality, experience, and AIX (agent legibility). **8+ is required on every dimension to pass.**
+
+After any fix made in response to a failed dimension, rerun the jury score and diff it against the prior score (the regression gate). A drop in any dimension blocks ship even if the average still clears 8.
+
+The jury catches blindspots the gates and the audit miss: generic tells in the visual system, interaction patterns that feel default, whether an agent can actually parse the page's structure. Where the gates, the audit, and the jury score all flag the same issue (the convergence rule), that is the real signal to act on.
 
 ### Look at the real frames
 The gates above are necessary and not sufficient. Render the page at the real viewports (a narrow phone, a tablet, a laptop, a wide screen) and look at the actual screenshots, not the code and not the editor preview. Tab through it on the keyboard and watch the focus move. Reading the markup tells you what you intended; the frame tells you what shipped, and the gap between the two is where the templated tells hide. Where you can, hand the frames to a second reviewer working without your context, a fresh agent or a person, because the author is the worst judge of whether their own page reads. A reviewer who finds nothing says so, and does not invent changes to look useful. They grade against a fixed anchor, take the lower grade when unsure, separate a real defect from a matter of taste, and state plainly what they could not check. A static screenshot is not proof that the motion or the flow works, only that the frame does. A green build is not evidence. The frames are.
@@ -202,7 +220,13 @@ A motion piece is not done because the build passed or the timeline looks right 
 
 Ship the output in the format the destination expects, and hand it over so the next person does not start cold.
 
-**Static pages.** Semantic HTML, a real heading order, no placeholder comments left in, and the decision ledger alongside the code so a reviewer can see why each choice was made.
+**Static pages.** Semantic HTML, a real heading order, no placeholder comments left in, and the decision ledger alongside the code so a reviewer can see why each choice was made. Before calling it shipped, confirm the technical hand-off checklist:
+- **OG image** present and sized correctly for link previews (not the favicon stretched)
+- **Favicon** set, not the framework default
+- **`sitemap.xml`** present and lists real routes
+- **`robots.txt`** present and not accidentally blocking the whole site
+
+These are cheap to add and expensive to notice missing after launch, when a shared link shows no preview image or a page never gets crawled.
 
 **Motion.** The aspect the platform expects: 9:16 for a reel, short, or TikTok, 16:9 for YouTube and most embeds. Write faststart so it plays before it finishes downloading. Hand over the caption file, two alternate hooks, and the facts sheet with its sources.
 
@@ -218,4 +242,4 @@ Where two or more independent checks flag the same issue, same type problem, sam
 
 ## Anti-Skipping Rule
 
-Do not invoke S2 (Generate) without running S0 (copy check) and S1 (reference pull). Do not call a build done without S4 (verify). Do not render a motion piece before the doctrine gate, and for anything narrated, before the script passes its checks; do not call a render done off a green build, pull frames from the output first. Every skipped stage is a quality debt that shows up in production.
+Do not invoke S2 (Generate) without running S0 (copy check) and S1 (reference pull). Do not call a build done without S4 (verify), and within S4, do not call jury scoring done without the audit/snapshot gate passing first. Do not render a motion piece before the doctrine gate, and for anything narrated, before the script passes its checks; do not call a render done off a green build, pull frames from the output first. Every skipped stage is a quality debt that shows up in production.

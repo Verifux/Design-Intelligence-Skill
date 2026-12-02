@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.7.0 · 2 December 2026
+
+A real audit/snapshot gate, a deepened jury, four orchestrator refinements pulled from comparing against juliobsz/skills' `/awwwards`, and a repo hygiene fix.
+
+### Added
+- **`/design-intelligence-audit-snapshot`** skill for S3/S4. Four deterministic checks a manual read misses: placeholder-copy detection, SEO metadata presence, measured performance (Lighthouse LCP/CLS where available, page-weight fallback otherwise), and a named repeatable multi-viewport screenshot sweep (375/768/1280/1920px plus a reduced-motion pass). Names `impeccable` as an optional complementary tool for the AI-slop/buzzword/contrast checks it already covers, without duplicating them.
+- **AIX / Agent Legibility** as the jury's sixth rubric dimension. Scores whether an agent can parse the page's structure, find the CTA, read the pricing, and complete a task without visual-only cues. Ties to the existing `aix_01`/`aix_04` checkpoint IDs. Nobody else's jury-style rubric scores for this.
+- **Jury regression gate**: after any S3 fix, rerun the score and diff against the prior run. A drop in any dimension blocks ship even if the average still clears the pass threshold.
+- **Signature moment naming** in S2: name the one memorable moment of a build before writing code, alongside the existing read sentence.
+- **Written assumptions** in S0/S1: when audience, goal, or job isn't given, write each missing fact as an explicit assumption in the ledger header rather than folding it silently into one sentence.
+- **Static-first build order** in S2: grayscale structure, then a full static build verified standalone with motion off, then motion layered on top per S2M. Strengthens the existing structure-before-surface rule into an explicit three-pass sequence.
+- **Ship checklist** in S5: OG image, favicon, sitemap.xml, robots.txt as a concrete pre-launch list.
+- **`references/audit-and-snapshot-sources.md`**, mirroring the existing gallery-sources file structure for Lighthouse, axe, impeccable, and the manual viewport sweep.
+- **`npx skills add Verifux/Design-Intelligence-Skill -g`** as the primary install method, lower-friction than the git clone it replaces as the lead option.
+
+### Changed
+- **Jury pass threshold** raised from informal "7+ production-ready" to "8+ required to pass the gate," with 7 now framed as informal/not-shipped.
+- **S4 Verify** is now four independent checks in order (gates → renders → audit/snapshot → jury), not three.
+
+### Fixed
+- Removed `skills-lock.json`, an unrelated global skills-CLI lockfile accidentally swept into the previous commit.
+- `THIRD-PARTY-NOTICES.md` updated to match README, which already named `juliobsz/skills` as an optional pairing. Previously the two files contradicted each other.
+
 ## 1.6.0 · 2 December 2026
 
 Professional design scoring added to S4 Verify, plus optional pairing with awwwards for full-stack generation.

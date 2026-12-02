@@ -18,13 +18,19 @@
 
 Most AI design tooling is a pile of skills with no opinion about when to use which one. This is the opposite: an **orchestrator** that reads your task and routes it through six stages in order, so reference work happens before generation and verification happens before you call it done.
 
-The stages are the product. Four original skills carry them, and there is nothing else to install.
+The stages are the product. Original skills carry them, and there is nothing third-party to install.
 
 <p align="center"><sub><a href="#install">Install</a> · <a href="#the-six-stages">Stages</a> · <a href="#whats-in-this-repo">Skills</a> · <a href="#which-one-should-i-use">Which one</a> · <a href="#the-decision-ledger">Ledger</a> · <a href="#common-questions">FAQ</a> · <a href="#license">License</a></sub></p>
 
 ---
 
 ## Install
+
+```bash
+npx skills add Verifux/Design-Intelligence-Skill -g
+```
+
+Or clone it directly if you want to read the source first:
 
 ```bash
 git clone https://github.com/Verifux/Design-Intelligence-Skill.git ~/.claude/plugins/design-intelligence
@@ -50,8 +56,8 @@ It reads the task, picks the stage, and pulls in the right skill. You do not hav
 | **S1** | Reference | Extract type, palette, and layout signals from real work before building | Public galleries + your own extraction |
 | **S2** | Generate | Build with the constraints from S0 and S1 already in hand | `/evidence-led-frontend` |
 | **S2M** | Generate · Motion | When the deliverable moves: name the job of each motion, write the hook, build so the render reproduces | The motion method |
-| **S3** | Audit | For existing builds, diagnose before you touch anything | `/evidence-led-frontend` audit pass |
-| **S4** | Verify | Post-flight. A build is not done because it renders | Checkpoint gates + render check + `/design-intelligence-jury` |
+| **S3** | Audit | For existing builds, diagnose before you touch anything | `/evidence-led-frontend` audit pass + `/design-intelligence-audit-snapshot` |
+| **S4** | Verify | Post-flight. A build is not done because it renders | Checkpoint gates + render check + `/design-intelligence-audit-snapshot` + `/design-intelligence-jury` |
 | **S5** | Deliver | Ship it in the right format, hand it over warm | The delivery method |
 
 **Anti-skipping rule.** Do not invoke S2 without running S0 and S1. Do not call a build done without S4. Every skipped stage is quality debt that surfaces in production, usually in front of a client.
@@ -66,15 +72,14 @@ Everything here is original to this project. Nothing is vendored in, and nothing
 
 | Skill | Install name | What it does |
 |---|---|---|
-| Skill | Install name | What it does |
-|---|---|---|
 | **orchestrator** | `design-intelligence` | The entry point. Reads a task, routes it to the right stage, enforces the anti-skipping rule. Start here. |
 | **evidence-led-frontend** | `evidence-led-frontend` | S2 and S3. Builds and audits landing pages and portfolios where every decision traces to a measured reference value or a named audit checkpoint, and emits the trail as a decision ledger before the code. |
 | **taste-arbitrage** | `taste-arbitrage` | S0. Copy and positioning. Runs any line through a five-question weak-vs-strong test. Built on the thesis that AI commoditised execution, so judgment is the scarce skill and the copy should show the decision trail, not the artefact. |
-| **jury** | `design-intelligence-jury` | S4. Professional design scoring (Awwwards rubric). Scores your design against five dimensions (design, usability, creativity, technical, experience) after the checkpoint gates pass. Surfaces blindspots before hand-off. |
+| **audit-snapshot** | `design-intelligence-audit-snapshot` | S3/S4. Deterministic checks a manual read misses: placeholder copy, missing SEO metadata, measured performance (LCP/CLS), and a repeatable multi-viewport screenshot sweep. Runs the checks, doesn't just describe them. |
+| **jury** | `design-intelligence-jury` | S4. Professional design scoring (Awwwards rubric) across six dimensions, including an AIX dimension for agent legibility nobody else's jury system scores. 8+ required to pass, with a regression gate on every re-score. |
 | **mastery-loop** | `mastery-loop` | Session operating system. Observe, extract, encode, apply, measure, repeat. Names the failure patterns directly: planning-as-avoidance, waiting for perfect conditions, silent stall. |
 
-The motion method (S2M), the verify gates (S4 including jury), and the delivery rules (S5) live in the orchestrator itself, so the five skills plus the orchestrator are the whole kit.
+The motion method (S2M), the verify gates (S4, now four checks deep), and the delivery rules (S5) live in the orchestrator itself, so the six skills plus the orchestrator are the whole kit.
 
 ### S2 Alt: Full-stack generation
 
@@ -95,7 +100,8 @@ This one allows exactly two sources for any decision: a measured value pulled of
 - Building a **new landing page or portfolio**, use **`/evidence-led-frontend`**.
 - Working on **something that already exists**, still use **`/evidence-led-frontend`**, but let it audit before it touches anything. Generating first is how a redesign quietly becomes a rewrite.
 - Something that **moves** (a reel, explainer, promo, animated title), route through the **Motion** stage: name the job of each move, write the hook, build so the render reproduces, and verify by pulling frames.
-- Finishing a build and want an **independent professional scoring** before hand-off, use **`/design-intelligence-jury`**. It scores across five dimensions (design, usability, creativity, technical, experience) and catches blindspots the checkpoint gates miss.
+- Before jury scoring, run **`/design-intelligence-audit-snapshot`** for placeholder copy, missing SEO tags, measured performance, and the viewport sweep. These are deterministic, run them rather than eyeballing them.
+- Finishing a build and want an **independent professional scoring** before hand-off, use **`/design-intelligence-jury`**. It scores across six dimensions (design, usability, creativity, technical, experience, and AIX agent legibility) and catches blindspots the checkpoint gates miss. 8+ required on every dimension to pass.
 - Reviewing **how you work** rather than what you built, use **`/mastery-loop`** at the start or end of a session.
 - Starting from a **single-line brief** and want a complete site generated fast, pair the orchestrator with **`/awwwards`** (from juliobsz/skills), then use jury scoring to guide refinement.
 
@@ -141,6 +147,8 @@ Extraction method: pick three sites, and for each note the font family, type sca
 
 For S4 (Verify), the jury rubric comes from [Awwwards](https://awwwards.com) professional design scores. The `/design-intelligence-jury` skill applies that framework to your verification workflow without requiring a submission.
 
+`references/audit-and-snapshot-sources.md` carries usage guides for the tools behind `/design-intelligence-audit-snapshot`: Lighthouse for measured performance, axe for automated accessibility, the optional `impeccable` pairing for AI-slop and buzzword detection, and the manual multi-viewport sweep procedure.
+
 ---
 
 ## What this is not
@@ -158,7 +166,7 @@ For S4 (Verify), the jury rubric comes from [Awwwards](https://awwwards.com) pro
 Most of them are a single skill with strong opinions about aesthetics. This is an orchestrator with strong opinions about *sequence*. Reference before generation, a sourced decision before code, verification before you call it done.
 
 **Do I need anything else installed?**
-No. The four skills here run standalone and cover all six stages end to end. There is no peer-dependency list to chase.
+No. The skills here run standalone and cover all six stages end to end. Two skills optionally name an external tool (`awwwards` for an alternate full-stack generation path, `impeccable` for overlapping AI-slop checks) in case you already have them, but neither is required and there is no peer-dependency list to chase.
 
 **Does it work outside Claude Code?**
 Yes. Every skill is a portable `SKILL.md`. Codex, Cursor, and anything else that reads agent skills can use them, and you can paste one into a chat directly.
@@ -170,9 +178,9 @@ It is one of the most reliable tells of unedited model output. The rule is enfor
 
 ## Credits
 
-The orchestrator, `evidence-led-frontend`, `taste-arbitrage`, and `mastery-loop` are original work by [Kishan Rama](https://designerama.co.za) / Designerama.
+The orchestrator, `evidence-led-frontend`, `taste-arbitrage`, `audit-snapshot`, `jury`, and `mastery-loop` are original work by [Kishan Rama](https://designerama.co.za) / Designerama.
 
-The measured reference values come from original extraction runs against four live sites, and the checkpoint IDs come from the [Verifux](https://verifux.app) MX/BX/AIX framework.
+The measured reference values come from original extraction runs against four live sites, and the checkpoint IDs come from the [Verifux](https://verifux.app) MX/BX/AIX framework. The jury's AIX dimension applies that same framework's agent-legibility question to design scoring, which no other jury-style rubric measures.
 
 ---
 
