@@ -22,7 +22,7 @@ Everything this orchestrator routes to is in this repo. Four original skills, MI
 | S2 | Generate | `/evidence-led-frontend` | Build with the constraints from S0 and S1 already in hand, ledger before code |
 | S2M | Generate · Motion | The motion method below | When the deliverable moves. Name the job of each motion, write the hook, build so the render reproduces |
 | S3 | Audit | `/evidence-led-frontend` (audit pass) | For an existing build, diagnose against the gates before you touch anything |
-| S4 | Verify | The checkpoint gates + the render check | Post-flight. A build is not done because it renders |
+| S4 | Verify | The checkpoint gates + the render check + `/design-intelligence-jury` | Post-flight. A build is not done because it renders. Score with the jury system to surface blindspots before hand-off |
 | S5 | Deliver | The delivery method below | Ship the output in the right format and hand it over so the next edit starts warm |
 
 ---
@@ -161,7 +161,11 @@ Covers:
 
 ## S4 Verify
 
-A build is not done because it renders. Run the checkpoint gates from `/evidence-led-frontend` against it, in this order:
+A build is not done because it renders. Run three independent checks in order:
+
+### 1. Checkpoint Gates
+
+Run the gates from `/evidence-led-frontend` against the build:
 
 - **Contrast** (`acc_01`). Body text at 4.5:1, large text at 3:1. Measure it, do not eyeball it.
 - **Focus** (`acc_02`). Tab through the page. If you lose the cursor, it fails.
@@ -171,6 +175,16 @@ A build is not done because it renders. Run the checkpoint gates from `/evidence
 - **Factual groundedness** (`aix_04`). No invented statistic, customer name, or fake testimonial. Placeholders are labelled as placeholders.
 
 Fix what fails. Report what you could not fix and why. A gate you skipped is a gate that fails in front of a client.
+
+### 2. Frame Render Check
+
+(See below)
+
+### 3. Jury Score
+
+Once gates pass and renders are verified, score the design with `/design-intelligence-jury`. The jury system gives you an independent professional rubric covering design, usability, creativity, technical quality, and experience. Scores 7+ are production-ready; 8+ are competitive; 9+ are award-caliber.
+
+The jury catches blindspots the gates miss: generic tells in the visual system, interaction patterns that feel default, technical foundations that are fragile. Where gates and jury score both flag the same issue (the convergence rule), that is the real signal to act on.
 
 ### Look at the real frames
 The gates above are necessary and not sufficient. Render the page at the real viewports (a narrow phone, a tablet, a laptop, a wide screen) and look at the actual screenshots, not the code and not the editor preview. Tab through it on the keyboard and watch the focus move. Reading the markup tells you what you intended; the frame tells you what shipped, and the gap between the two is where the templated tells hide. Where you can, hand the frames to a second reviewer working without your context, a fresh agent or a person, because the author is the worst judge of whether their own page reads. A reviewer who finds nothing says so, and does not invent changes to look useful. They grade against a fixed anchor, take the lower grade when unsure, separate a real defect from a matter of taste, and state plainly what they could not check. A static screenshot is not proof that the motion or the flow works, only that the frame does. A green build is not evidence. The frames are.

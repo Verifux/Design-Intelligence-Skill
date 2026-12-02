@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.6.0 · 2 December 2026
+
+Professional design scoring added to S4 Verify, plus optional pairing with awwwards for full-stack generation.
+
+### Added
+- **`/design-intelligence-jury`** skill for S4 Verify. Scores designs against an Awwwards jury rubric measuring design, usability, creativity, technical quality, and experience. Surfaces blindspots after checkpoint gates pass, before hand-off. Scores 7+ are production-ready, 8+ are competitive, 9+ are award-caliber.
+- **Jury integration to S4 Verify** in the orchestrator. Three independent checks now run in order: checkpoint gates (binary), frame renders (qualitative), jury score (quantitative). Where all three flag the same issue, that is the real signal to act on.
+- **Optional `/awwwards` pairing** (from juliobsz/skills) for S2 Alt. Single-line brief to complete site. Does not compete with evidence-led-frontend; pair them for speed plus jury scoring to guide refinement.
+- **Convergence rule** in S4. When gates, renders, and jury all flag the same problem, act on it. When only one does, investigate before rebuilding.
+
 ## 1.5.0 · 5 November 2026
 
 A batch of capabilities the stack was missing, added as original method. The ideas were sharpened by studying two strong peer skills, a design skill and a video-writing skill, nothing was copied from either.

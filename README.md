@@ -51,7 +51,7 @@ It reads the task, picks the stage, and pulls in the right skill. You do not hav
 | **S2** | Generate | Build with the constraints from S0 and S1 already in hand | `/evidence-led-frontend` |
 | **S2M** | Generate · Motion | When the deliverable moves: name the job of each motion, write the hook, build so the render reproduces | The motion method |
 | **S3** | Audit | For existing builds, diagnose before you touch anything | `/evidence-led-frontend` audit pass |
-| **S4** | Verify | Post-flight. A build is not done because it renders | The checkpoint gates + render check |
+| **S4** | Verify | Post-flight. A build is not done because it renders | Checkpoint gates + render check + `/design-intelligence-jury` |
 | **S5** | Deliver | Ship it in the right format, hand it over warm | The delivery method |
 
 **Anti-skipping rule.** Do not invoke S2 without running S0 and S1. Do not call a build done without S4. Every skipped stage is quality debt that surfaces in production, usually in front of a client.
@@ -66,12 +66,19 @@ Everything here is original to this project. Nothing is vendored in, and nothing
 
 | Skill | Install name | What it does |
 |---|---|---|
+| Skill | Install name | What it does |
+|---|---|---|
 | **orchestrator** | `design-intelligence` | The entry point. Reads a task, routes it to the right stage, enforces the anti-skipping rule. Start here. |
 | **evidence-led-frontend** | `evidence-led-frontend` | S2 and S3. Builds and audits landing pages and portfolios where every decision traces to a measured reference value or a named audit checkpoint, and emits the trail as a decision ledger before the code. |
 | **taste-arbitrage** | `taste-arbitrage` | S0. Copy and positioning. Runs any line through a five-question weak-vs-strong test. Built on the thesis that AI commoditised execution, so judgment is the scarce skill and the copy should show the decision trail, not the artefact. |
+| **jury** | `design-intelligence-jury` | S4. Professional design scoring (Awwwards rubric). Scores your design against five dimensions (design, usability, creativity, technical, experience) after the checkpoint gates pass. Surfaces blindspots before hand-off. |
 | **mastery-loop** | `mastery-loop` | Session operating system. Observe, extract, encode, apply, measure, repeat. Names the failure patterns directly: planning-as-avoidance, waiting for perfect conditions, silent stall. |
 
-The motion method (S2M), the verify gates (S4), and the delivery rules (S5) live in the orchestrator itself, so the four skills plus the orchestrator are the whole kit.
+The motion method (S2M), the verify gates (S4 including jury), and the delivery rules (S5) live in the orchestrator itself, so the five skills plus the orchestrator are the whole kit.
+
+### S2 Alt: Full-stack generation
+
+For designs that need to go from brief to complete site in one pass (instead of the reference-then-build route), pair the orchestrator with [`awwwards`](https://github.com/juliobsz/skills) from juliobsz. The `/awwwards` skill generates award-caliber sites from a single-line brief. The two do not compete: use evidence-led-frontend when you need defensible decisions and control, use awwwards when you need speed and want jury scoring to guide refinement.
 
 ### Why evidence-led-frontend is different
 
@@ -88,7 +95,9 @@ This one allows exactly two sources for any decision: a measured value pulled of
 - Building a **new landing page or portfolio**, use **`/evidence-led-frontend`**.
 - Working on **something that already exists**, still use **`/evidence-led-frontend`**, but let it audit before it touches anything. Generating first is how a redesign quietly becomes a rewrite.
 - Something that **moves** (a reel, explainer, promo, animated title), route through the **Motion** stage: name the job of each move, write the hook, build so the render reproduces, and verify by pulling frames.
+- Finishing a build and want an **independent professional scoring** before hand-off, use **`/design-intelligence-jury`**. It scores across five dimensions (design, usability, creativity, technical, experience) and catches blindspots the checkpoint gates miss.
 - Reviewing **how you work** rather than what you built, use **`/mastery-loop`** at the start or end of a session.
+- Starting from a **single-line brief** and want a complete site generated fast, pair the orchestrator with **`/awwwards`** (from juliobsz/skills), then use jury scoring to guide refinement.
 
 Scope limit worth stating plainly: `evidence-led-frontend` is tuned for landing pages, portfolios, marketing sites, and overhauls of those. For dashboards, data tables, and multi-step product UI, keep its ledger and gates but drop the large-display-type baseline, which is wrong for dense UI.
 
@@ -115,16 +124,22 @@ It also opens with the read, one sentence, before anything else: *"Reading this 
 
 ## Reference sources
 
-`references/public-gallery-sources.md` carries extraction guides for four public galleries:
+`references/public-gallery-sources.md` carries extraction guides for four public galleries used in S1 (Reference):
 
 | Source | What to pull from it |
 |---|---|
-| **Awwwards** | Layout composition, type pairings, motion patterns. Filter by industry, not Site of the Day. A B2B winner beats an agency showpiece |
+| **Awwwards** | Layout composition, type pairings, motion patterns. Filter by industry, not Site of the Day. A B2B winner beats an agency showpiece. Also the jury rubric used in `/design-intelligence-jury` for S4 scoring. |
 | **Dribbble** | Palette ideas and single component details. Never a full page layout. Shots are pictures of interfaces, not interfaces |
 | **CSS Design Awards** | Production-quality interaction, with published per-entry criteria so you can read why something scored |
 | **Mobbin** | Mobile-first patterns, onboarding flows, real product UI states |
 
 Extraction method: pick three sites, and for each note the font family, type scale, primary plus neutral colour, layout family, and motion signature. Extract the system. Never copy the markup.
+
+---
+
+## Verification sources
+
+For S4 (Verify), the jury rubric comes from [Awwwards](https://awwwards.com) professional design scores. The `/design-intelligence-jury` skill applies that framework to your verification workflow without requiring a submission.
 
 ---
 
