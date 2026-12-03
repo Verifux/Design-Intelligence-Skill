@@ -20,6 +20,8 @@ Most AI design tooling is a pile of skills with no opinion about when to use whi
 
 The stages are the product. Original skills carry them, and there is nothing third-party to install.
 
+**[See it live](https://designerama.co.za/design-intelligence)**: the page making that pitch was itself built by routing every section through these same six stages, not a teaching example run separately from the real thing.
+
 <p align="center"><sub><a href="#install">Install</a> · <a href="#the-six-stages">Stages</a> · <a href="#whats-in-this-repo">Skills</a> · <a href="#which-one-should-i-use">Which one</a> · <a href="#the-decision-ledger">Ledger</a> · <a href="#common-questions">FAQ</a> · <a href="#license">License</a></sub></p>
 
 ---
